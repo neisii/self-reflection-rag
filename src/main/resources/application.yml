@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: self-reflection-rag
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agentdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.3
+      embedding:
+        options:
+          model: text-embedding-ada-002
+
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        initialize-schema: true   # auto-creates vector table on startup
+
+agent:
+  conversation-log-path: ./Conversation.md
+  memory:
+    top-k: 5             # how many past memories to retrieve per query
+
+server:
+  port: 8080

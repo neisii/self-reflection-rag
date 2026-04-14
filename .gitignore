@@ -1,0 +1,13 @@
+.gradle/
+build/
+*.class
+*.jar
+
+.env
+application-local.yml
+
+.idea/
+*.iml
+.vscode/
+
+HELP.md
